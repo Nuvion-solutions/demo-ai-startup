@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npx shadcn@latest init --yes)",
+      "Bash(npx shadcn@latest init)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(curl -s http://localhost:3001)",
+      "Bash(curl -s http://localhost:3001/agents)",
+      "Bash(curl -s -X POST http://localhost:3001/api/demo-agent -H 'Content-Type: application/json' -d '{\"messages\":[{\"role\":\"user\",\"content\":\"What can you do?\"}]}')",
+      "Bash(curl -s -X POST http://localhost:3001/api/build-agent -H 'Content-Type: application/json' -d '{\"description\":\"Monitor customer orders for fraud patterns and auto-quarantine suspicious transactions over $500\",\"useCase\":\"monitoring\",\"industry\":\"ecommerce\"}')",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(d['spec']['agentName'], d['spec']['agentType'], d['spec']['estimatedDeployTime']\\)\")",
+      "Bash(node -e \"let d=''; process.stdin.on\\('data',c=>d+=c\\).on\\('end',\\(\\)=>{const j=JSON.parse\\(d\\); console.log\\(j.spec.agentName, j.spec.agentType, j.spec.estimatedDeployTime, j.spec.successRate\\)}\\)\")",
+      "Bash(curl -s -X POST http://localhost:3001/api/waitlist -H 'Content-Type: application/json' -d '{\"email\":\"test@acme.com\",\"company\":\"Acme Corp\"}')",
+      "Bash(node -e \"let d=''; process.stdin.on\\('data',c=>d+=c\\).on\\('end',\\(\\)=>{const j=JSON.parse\\(d\\); console.log\\(j.message.slice\\(0,200\\)\\)}\\)\")",
+      "Bash(curl -s http://localhost:3001/agents/herald-7)"
+    ]
+  }
+}
