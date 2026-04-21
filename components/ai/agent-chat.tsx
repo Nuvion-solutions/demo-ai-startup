@@ -20,7 +20,7 @@ export default function AgentChat() {
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
   const [typingContent, setTypingContent] = useState("");
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const isFirstMount = useRef(true);
 
@@ -29,7 +29,8 @@ export default function AgentChat() {
       isFirstMount.current = false;
       return;
     }
-    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const el = messagesContainerRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
   }, [messages, typingContent]);
 
   const sendMessage = async () => {
@@ -113,7 +114,7 @@ export default function AgentChat() {
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin">
+      <div ref={messagesContainerRef} className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin">
         <AnimatePresence initial={false}>
           {messages.map((msg, i) => (
             <motion.div
@@ -161,7 +162,6 @@ export default function AgentChat() {
             </motion.div>
           )}
         </AnimatePresence>
-        <div ref={bottomRef} />
       </div>
 
       {/* Input */}
